@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <springProperty scope="context" name="APP_NAME"
+                    source="spring.application.name"
+                    defaultValue="inventory-service"/>
+
+    <appender name="CONSOLE"
+              class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} %highlight(%-5level) [%cyan(%X{traceId:-no-trace})] [%magenta(%X{userEmail:-anon})] [%yellow(${APP_NAME})] %logger{20} — %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <appender name="FILE"
+              class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/${APP_NAME}.log</file>
+        <rollingPolicy
+                class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/${APP_NAME}.%d{yyyy-MM-dd}.log</fileNamePattern>
+            <maxHistory>7</maxHistory>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} | %-5level | [%X{traceId:-no-trace}] | [%X{userEmail:-anon}] | [${APP_NAME}] | %logger{30} | %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="com.netflix"            level="WARN"/>
+    <logger name="org.springframework.cloud" level="WARN"/>
+    <logger name="org.hibernate"          level="WARN"/>
+    <logger name="com.zaxxer"             level="WARN"/>
+    <logger name="com.shopstream"         level="DEBUG"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+</configuration>

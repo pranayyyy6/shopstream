@@ -1,0 +1,121 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        # Auth — public, no filters
+        - id: auth-service
+          uri: lb://auth-service
+          predicates:
+            - Path=/api/auth/**
+
+        # Products — JWT + Circuit Breaker
+        - id: product-service
+          uri: lb://product-service
+          predicates:
+            - Path=/api/products/**
+          filters:
+            - AuthenticationFilter
+#            - name: CircuitBreaker
+#              args:
+#                name: productCircuitBreaker
+#                fallbackUri: forward:/fallback/products
+
+        # Orders — JWT + Circuit Breaker
+        - id: order-service
+          uri: lb://order-service
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - AuthenticationFilter
+            - name: CircuitBreaker
+              args:
+                name: orderCircuitBreaker
+                fallbackUri: forward:/fallback/orders
+
+        # Inventory — JWT + Circuit Breaker
+        - id: inventory-service
+          uri: lb://inventory-service
+          predicates:
+            - Path=/api/inventory/**
+          filters:
+            - AuthenticationFilter
+            - name: CircuitBreaker
+              args:
+                name: inventoryCircuitBreaker
+                fallbackUri: forward:/fallback/inventory
+
+        - id: payment-service
+          uri: lb://payment-service
+          predicates:
+            - Path=/api/payments/**
+          filters:
+            - AuthenticationFilter
+
+globalcors:
+  cors-configurations:
+    '[/**]':
+      allowedOrigins:
+        - "http://localhost:5173"
+        - "http://localhost:3000"
+      allowedMethods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        - PATCH
+        - OPTIONS
+      allowedHeaders:
+        - "*"
+      allowCredentials: false
+      exposedHeaders:
+        - "Authorization"
+
+      # Resilience4j circuit breaker config
+      default-filters:
+        - name: Retry
+          args:
+            retries: 3
+            statuses: BAD_GATEWAY
+
+# Circuit breaker settings
+resilience4j:
+  circuitbreaker:
+    instances:
+      productCircuitBreaker:
+        slidingWindowSize: 10
+        waitDurationInOpenState: 30s
+        failureRateThreshold: 80      # open only after 80% failures
+        minimumNumberOfCalls: 10      # need 10 calls before evaluating
+        permittedNumberOfCallsInHalfOpenState: 5
+      orderCircuitBreaker:
+        slidingWindowSize: 10
+        waitDurationInOpenState: 30s
+        failureRateThreshold: 80
+        minimumNumberOfCalls: 10
+  timelimiter:
+    instances:
+      productCircuitBreaker:
+        timeoutDuration: 10s          # wait 10s before considering it a failure
+      orderCircuitBreaker:
+        timeoutDuration: 10s
+
+jwt:
+  secret: shopstream-super-secret-jwt-key-2024-make-it-long-enough
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

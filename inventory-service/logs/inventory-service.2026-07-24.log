@@ -1,0 +1,608 @@
+2026-07-24 13:36:43 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Starting InventoryServiceApplication using Java 21.0.11 with PID 22064 (D:\spring projects\shopstream\inventory-service\target\classes started by boddu in D:\spring projects\shopstream\inventory-service)
+2026-07-24 13:36:43 | DEBUG | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-24 13:36:44 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | No active profile set, falling back to 1 default profile: "default"
+2026-07-24 13:36:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-24 13:37:01 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 1858 ms. Found 2 JPA repository interfaces.
+2026-07-24 13:37:11 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-07-24 13:37:11 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat initialized with port 8084 (http)
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8084"]
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardService | Starting service [Tomcat]
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-24 13:37:24 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.c.C.[.[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-07-24 13:37:24 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 39739 ms
+2026-07-24 13:37:45 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-24 13:37:46 | ERROR | [no-trace] | [anon] | [inventory-service] | c.z.hikari.pool.HikariPool | HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:342)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:428)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:61)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:276)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:107)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:45)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:191)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:170)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1432)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1503)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.inventory.InventoryServiceApplication.main(InventoryServiceApplication.java:11)
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:690)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:98)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:132)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	... 50 common frames omitted
+2026-07-24 13:37:47 | WARN  | [no-trace] | [anon] | [inventory-service] | o.h.e.j.e.i.JdbcEnvironmentInitiator | HHH000342: Could not obtain connection to query metadata
+java.lang.NullPointerException: Cannot invoke "org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(java.sql.SQLException, String)" because the return value of "org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.sqlExceptionHelper()" is null
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:116)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:276)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:107)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:45)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:191)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:170)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1432)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1503)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.inventory.InventoryServiceApplication.main(InventoryServiceApplication.java:11)
+2026-07-24 13:37:48 | WARN  | [no-trace] | [anon] | [inventory-service] | org.hibernate.orm.deprecation | HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-24 13:37:57 | ERROR | [no-trace] | [anon] | [inventory-service] | c.z.hikari.pool.HikariPool | HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:342)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:428)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:46)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:39)
+	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:63)
+	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:43)
+	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
+	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:98)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:286)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.inventory.InventoryServiceApplication.main(InventoryServiceApplication.java:11)
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:690)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:98)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:132)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	... 54 common frames omitted
+2026-07-24 13:37:58 | WARN  | [no-trace] | [anon] | [inventory-service] | o.h.e.j.spi.SqlExceptionHelper | SQL Error: 0, SQLState: 08001
+2026-07-24 13:37:58 | ERROR | [no-trace] | [anon] | [inventory-service] | o.h.e.j.spi.SqlExceptionHelper | Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+2026-07-24 13:37:58 | ERROR | [no-trace] | [anon] | [inventory-service] | o.s.o.j.LocalContainerEntityManagerFactoryBean | Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+2026-07-24 13:37:58 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext | Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+2026-07-24 13:37:58 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardService | Stopping service [Tomcat]
+2026-07-24 13:37:58 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.a.l.ConditionEvaluationReportLogger | 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-24 13:37:58 | ERROR | [no-trace] | [anon] | [inventory-service] | o.s.boot.SpringApplication | Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1786)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.inventory.InventoryServiceApplication.main(InventoryServiceApplication.java:11)
+Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	... 16 common frames omitted
+Caused by: org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:100)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:74)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:39)
+	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:63)
+	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:43)
+	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
+	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:98)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:286)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 20 common frames omitted
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:342)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:428)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:46)
+	... 40 common frames omitted
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:690)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:98)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:132)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	... 54 common frames omitted
+2026-07-24 13:44:25 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Starting InventoryServiceApplication using Java 21.0.11 with PID 10160 (D:\spring projects\shopstream\inventory-service\target\classes started by boddu in D:\spring projects\shopstream\inventory-service)
+2026-07-24 13:44:25 | DEBUG | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-24 13:44:25 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | No active profile set, falling back to 1 default profile: "default"
+2026-07-24 13:44:31 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-24 13:44:32 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 836 ms. Found 2 JPA repository interfaces.
+2026-07-24 13:44:35 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-07-24 13:44:35 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-07-24 13:44:37 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat initialized with port 8084 (http)
+2026-07-24 13:44:37 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8084"]
+2026-07-24 13:44:37 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardService | Starting service [Tomcat]
+2026-07-24 13:44:37 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-24 13:44:37 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.c.C.[.[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-07-24 13:44:37 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 11892 ms
+2026-07-24 13:44:40 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-24 13:44:41 | WARN  | [no-trace] | [anon] | [inventory-service] | org.hibernate.orm.deprecation | HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-24 13:44:46 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-24 13:44:47 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.j.r.q.QueryEnhancerFactory | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-24 13:44:51 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-24 13:44:58 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger | Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-24 13:44:58 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.a.e.w.EndpointLinksResolver | Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-07-24 13:44:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.a.AdminClientConfig | AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.servers = [127.0.0.1:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 10000
+	reconnect.backoff.ms = 5000
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2026-07-24 13:44:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka version: 3.6.1
+2026-07-24 13:44:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka commitId: 5e3c2b738d253ff5
+2026-07-24 13:44:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka startTimeMs: 1784880899941
+2026-07-24 13:45:01 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | App info kafka.admin.client for adminclient-1 unregistered
+2026-07-24 13:45:01 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Metrics scheduler closed
+2026-07-24 13:45:01 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-07-24 13:45:01 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Metrics reporters closed
+2026-07-24 13:45:03 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8084"]
+2026-07-24 13:45:03 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat started on port 8084 (http) with context path ''
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.ConsumerConfig | ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [127.0.0.1:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-inventory-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = inventory-service-group
+	group.instance.id = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 10000
+	reconnect.backoff.ms = 5000
+	request.timeout.ms = 30000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka version: 3.6.1
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka commitId: 5e3c2b738d253ff5
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka startTimeMs: 1784880904768
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.k.c.DefaultKafkaConsumerFactory$ExtendedKafkaConsumer | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Subscribed to topic(s): order.created
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Started InventoryServiceApplication in 43.537 seconds (process running for 45.109)
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.kafka.clients.Metadata | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Cluster ID: Qg9LW1qhTzKWn3mh-fucXw
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-07-24 13:45:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] (Re-)joining group
+2026-07-24 13:45:05 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Request joining group due to: need to re-join with the given member-id: consumer-inventory-service-group-1-8e542b92-afa3-4c08-84fe-86c962d2e82f
+2026-07-24 13:45:05 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Request joining group due to: rebalance failed due to 'The group member needs to have a valid member id before actually entering a consumer group.' (MemberIdRequiredException)
+2026-07-24 13:45:05 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] (Re-)joining group
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Successfully joined group with generation Generation{generationId=21, memberId='consumer-inventory-service-group-1-8e542b92-afa3-4c08-84fe-86c962d2e82f', protocol='range'}
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Finished assignment for group at generation 21: {consumer-inventory-service-group-1-8e542b92-afa3-4c08-84fe-86c962d2e82f=Assignment(partitions=[order.created-0, order.created-1, order.created-2])}
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Successfully synced group in generation Generation{generationId=21, memberId='consumer-inventory-service-group-1-8e542b92-afa3-4c08-84fe-86c962d2e82f', protocol='range'}
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Notifying assignor about the new Assignment(partitions=[order.created-0, order.created-1, order.created-2])
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Adding newly assigned partitions: order.created-0, order.created-1, order.created-2
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-1 to the committed offset FetchPosition{offset=4, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-0 to the committed offset FetchPosition{offset=3, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-2 to the committed offset FetchPosition{offset=5, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-24 13:45:08 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.k.l.KafkaMessageListenerContainer | inventory-service-group: partitions assigned: [order.created-0, order.created-1, order.created-2]
+2026-07-24 13:54:05 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Node -1 disconnected.
+2026-07-24 14:01:40 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.c.OrderEventConsumer | === INVENTORY SERVICE — Order received: 2cc0cc06-43d2-410f-b3d2-f8e1f6909171 ===
+2026-07-24 14:01:40 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  INVENTORY PROCESSING — traceId=null orderId=2cc0cc06-43d2-410f-b3d2-f8e1f6909171 items=1
+2026-07-24 14:01:40 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  STOCK CHECK — productId=b4683d9b-8a5d-4d63-8996-f6dbd59888cc productName=iPhone 15 Pro requested=1
+2026-07-24 14:01:44 | WARN  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  PRODUCT NOT IN INVENTORY — productId=b4683d9b-8a5d-4d63-8996-f6dbd59888cc — creating with default stock
+2026-07-24 14:01:44 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  INVENTORY CREATED — productId=b4683d9b-8a5d-4d63-8996-f6dbd59888cc defaultStock=100
+2026-07-24 14:01:44 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  STOCK STATUS — productId=b4683d9b-8a5d-4d63-8996-f6dbd59888cc available=100 reserved=0 status=IN_STOCK
+2026-07-24 14:01:44 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService | STOCK RESERVED  — productId=b4683d9b-8a5d-4d63-8996-f6dbd59888cc productName=iPhone 15 Pro reserved=1 before=100 after=99 status=IN_STOCK
+2026-07-24 14:01:44 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.p.ProducerConfig | ProducerConfig values: 
+	acks = -1
+	auto.include.jmx.reporter = true
+	batch.size = 16384
+	bootstrap.servers = [127.0.0.1:9092]
+	buffer.memory = 33554432
+	client.dns.lookup = use_all_dns_ips
+	client.id = producer-1
+	compression.type = none
+	connections.max.idle.ms = 540000
+	delivery.timeout.ms = 120000
+	enable.idempotence = true
+	interceptor.classes = []
+	key.serializer = class org.apache.kafka.common.serialization.StringSerializer
+	linger.ms = 0
+	max.block.ms = 60000
+	max.in.flight.requests.per.connection = 5
+	max.request.size = 1048576
+	metadata.max.age.ms = 300000
+	metadata.max.idle.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partitioner.adaptive.partitioning.enable = true
+	partitioner.availability.timeout.ms = 0
+	partitioner.class = null
+	partitioner.ignore.keys = false
+	receive.buffer.bytes = 32768
+	reconnect.backoff.max.ms = 10000
+	reconnect.backoff.ms = 5000
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	transaction.timeout.ms = 60000
+	transactional.id = null
+	value.serializer = class org.apache.kafka.common.serialization.StringSerializer
+
+2026-07-24 14:01:44 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.producer.KafkaProducer | [Producer clientId=producer-1] Instantiated an idempotent producer.
+2026-07-24 14:01:45 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka version: 3.6.1
+2026-07-24 14:01:45 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka commitId: 5e3c2b738d253ff5
+2026-07-24 14:01:45 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka startTimeMs: 1784881905115
+2026-07-24 14:01:45 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.kafka.clients.Metadata | [Producer clientId=producer-1] Cluster ID: Qg9LW1qhTzKWn3mh-fucXw
+2026-07-24 14:01:45 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.p.i.TransactionManager | [Producer clientId=producer-1] ProducerId set to 5001 with epoch 0
+2026-07-24 14:01:45 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  STOCK EVENT PUBLISHED → topic=stock.events eventType=STOCK_RESERVED orderId=2cc0cc06-43d2-410f-b3d2-f8e1f6909171 productId=b4683d9b-8a5d-4d63-8996-f6dbd59888cc
+2026-07-24 14:01:45 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  INVENTORY PROCESSING COMPLETE — orderId=2cc0cc06-43d2-410f-b3d2-f8e1f6909171
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.c.OrderEventConsumer | === INVENTORY SERVICE — Order received: d6ad5d61-4c7d-4030-86a0-d52de5aab380 ===
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  INVENTORY PROCESSING — traceId=null orderId=d6ad5d61-4c7d-4030-86a0-d52de5aab380 items=1
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  STOCK CHECK — productId=f34a39c2-8043-4d36-ba52-3b6fff6a518e productName=Yonex Badminton Racket requested=1
+2026-07-24 14:07:57 | WARN  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  PRODUCT NOT IN INVENTORY — productId=f34a39c2-8043-4d36-ba52-3b6fff6a518e — creating with default stock
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  INVENTORY CREATED — productId=f34a39c2-8043-4d36-ba52-3b6fff6a518e defaultStock=100
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  STOCK STATUS — productId=f34a39c2-8043-4d36-ba52-3b6fff6a518e available=100 reserved=0 status=IN_STOCK
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService | STOCK RESERVED  — productId=f34a39c2-8043-4d36-ba52-3b6fff6a518e productName=Yonex Badminton Racket reserved=1 before=100 after=99 status=IN_STOCK
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  STOCK EVENT PUBLISHED → topic=stock.events eventType=STOCK_RESERVED orderId=d6ad5d61-4c7d-4030-86a0-d52de5aab380 productId=f34a39c2-8043-4d36-ba52-3b6fff6a518e
+2026-07-24 14:07:57 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.service.InventoryService |  INVENTORY PROCESSING COMPLETE — orderId=d6ad5d61-4c7d-4030-86a0-d52de5aab380
+2026-07-24 14:10:57 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Producer clientId=producer-1] Node -1 disconnected.

@@ -1,0 +1,440 @@
+2026-07-25 08:51:03 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Starting InventoryServiceApplication using Java 21.0.11 with PID 14908 (D:\spring projects\shopstream\inventory-service\target\classes started by boddu in D:\spring projects\shopstream\inventory-service)
+2026-07-25 08:51:03 | DEBUG | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-25 08:51:03 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | No active profile set, falling back to 1 default profile: "default"
+2026-07-25 08:51:13 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-25 08:51:14 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 862 ms. Found 2 JPA repository interfaces.
+2026-07-25 08:51:19 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-07-25 08:51:19 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-07-25 08:51:21 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat initialized with port 8084 (http)
+2026-07-25 08:51:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8084"]
+2026-07-25 08:51:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardService | Starting service [Tomcat]
+2026-07-25 08:51:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-25 08:51:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.c.C.[.[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-07-25 08:51:22 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 18726 ms
+2026-07-25 08:51:27 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-25 08:51:28 | WARN  | [no-trace] | [anon] | [inventory-service] | org.hibernate.orm.deprecation | HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-25 08:51:34 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-25 08:51:35 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.j.r.q.QueryEnhancerFactory | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-25 08:51:39 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-25 08:51:46 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger | Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-25 08:51:46 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.a.e.w.EndpointLinksResolver | Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-07-25 08:51:47 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.a.AdminClientConfig | AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.servers = [127.0.0.1:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 10000
+	reconnect.backoff.ms = 5000
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2026-07-25 08:51:48 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka version: 3.6.1
+2026-07-25 08:51:48 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka commitId: 5e3c2b738d253ff5
+2026-07-25 08:51:48 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka startTimeMs: 1784949708051
+2026-07-25 08:51:49 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | App info kafka.admin.client for adminclient-1 unregistered
+2026-07-25 08:51:49 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Metrics scheduler closed
+2026-07-25 08:51:49 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-07-25 08:51:49 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Metrics reporters closed
+2026-07-25 08:51:51 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8084"]
+2026-07-25 08:51:51 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat started on port 8084 (http) with context path ''
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.ConsumerConfig | ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [127.0.0.1:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-inventory-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = inventory-service-group
+	group.instance.id = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 10000
+	reconnect.backoff.ms = 5000
+	request.timeout.ms = 30000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka version: 3.6.1
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka commitId: 5e3c2b738d253ff5
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka startTimeMs: 1784949713254
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.k.c.DefaultKafkaConsumerFactory$ExtendedKafkaConsumer | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Subscribed to topic(s): order.created
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.kafka.clients.Metadata | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Cluster ID: Qg9LW1qhTzKWn3mh-fucXw
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] (Re-)joining group
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Started InventoryServiceApplication in 56.552 seconds (process running for 58.91)
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Request joining group due to: need to re-join with the given member-id: consumer-inventory-service-group-1-1fb9f914-1eac-4ef7-a370-1d65320562e7
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Request joining group due to: rebalance failed due to 'The group member needs to have a valid member id before actually entering a consumer group.' (MemberIdRequiredException)
+2026-07-25 08:51:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] (Re-)joining group
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Successfully joined group with generation Generation{generationId=23, memberId='consumer-inventory-service-group-1-1fb9f914-1eac-4ef7-a370-1d65320562e7', protocol='range'}
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Finished assignment for group at generation 23: {consumer-inventory-service-group-1-1fb9f914-1eac-4ef7-a370-1d65320562e7=Assignment(partitions=[order.created-0, order.created-1, order.created-2])}
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Successfully synced group in generation Generation{generationId=23, memberId='consumer-inventory-service-group-1-1fb9f914-1eac-4ef7-a370-1d65320562e7', protocol='range'}
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Notifying assignor about the new Assignment(partitions=[order.created-0, order.created-1, order.created-2])
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Adding newly assigned partitions: order.created-0, order.created-1, order.created-2
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-1 to the committed offset FetchPosition{offset=4, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-0 to the committed offset FetchPosition{offset=4, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-2 to the committed offset FetchPosition{offset=6, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-25 08:51:56 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.k.l.KafkaMessageListenerContainer | inventory-service-group: partitions assigned: [order.created-0, order.created-1, order.created-2]
+2026-07-25 09:00:53 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Node -1 disconnected.
+2026-07-25 11:07:13 | WARN  | [no-trace] | [anon] | [inventory-service] | c.z.hikari.pool.HikariPool | HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h24m14s873ms768µs100ns).
+2026-07-25 11:07:13 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Node 1 disconnected.
+2026-07-25 11:07:14 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Cancelled in-flight FETCH request with correlation id 7113 due to node 1 being disconnected (elapsed time since creation: 5036914ms, elapsed time since send: 5036914ms, request timeout: 30000ms)
+2026-07-25 11:07:14 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Cancelled in-flight METADATA request with correlation id 7115 due to node 1 being disconnected (elapsed time since creation: 9083ms, elapsed time since send: 9083ms, request timeout: 30000ms)
+2026-07-25 11:07:15 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Disconnecting from node 2147483646 due to request timeout.
+2026-07-25 11:07:15 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Cancelled in-flight HEARTBEAT request with correlation id 7114 due to node 2147483646 being disconnected (elapsed time since creation: 5034049ms, elapsed time since send: 5034049ms, request timeout: 30000ms)
+2026-07-25 11:07:15 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.FetchSessionHandler | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Error sending fetch request (sessionId=1571569476, epoch=6070) to node 1:
+org.apache.kafka.common.errors.DisconnectException: null
+2026-07-25 11:07:16 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Group coordinator localhost:9092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: null. isDisconnected: true. Rediscovery will be attempted.
+2026-07-25 11:07:20 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-07-25 11:16:15 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Starting InventoryServiceApplication using Java 21.0.11 with PID 28472 (D:\spring projects\shopstream\inventory-service\target\classes started by boddu in D:\spring projects\shopstream\inventory-service)
+2026-07-25 11:16:15 | DEBUG | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-25 11:16:15 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | No active profile set, falling back to 1 default profile: "default"
+2026-07-25 11:16:25 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-25 11:16:26 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 1061 ms. Found 2 JPA repository interfaces.
+2026-07-25 11:16:30 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-07-25 11:16:31 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-07-25 11:16:32 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat initialized with port 8084 (http)
+2026-07-25 11:16:32 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8084"]
+2026-07-25 11:16:32 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardService | Starting service [Tomcat]
+2026-07-25 11:16:32 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-25 11:16:33 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.c.C.[.[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-07-25 11:16:33 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 16709 ms
+2026-07-25 11:16:37 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-25 11:16:39 | WARN  | [no-trace] | [anon] | [inventory-service] | org.hibernate.orm.deprecation | HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-25 11:16:44 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-25 11:16:46 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.d.j.r.q.QueryEnhancerFactory | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-25 11:16:50 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-25 11:16:57 | WARN  | [no-trace] | [anon] | [inventory-service] | o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger | Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-25 11:16:57 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.a.e.w.EndpointLinksResolver | Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-07-25 11:16:58 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.a.AdminClientConfig | AdminClientConfig values: 
+	auto.include.jmx.reporter = true
+	bootstrap.servers = [127.0.0.1:9092]
+	client.dns.lookup = use_all_dns_ips
+	client.id = 
+	connections.max.idle.ms = 300000
+	default.api.timeout.ms = 60000
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 10000
+	reconnect.backoff.ms = 5000
+	request.timeout.ms = 30000
+	retries = 2147483647
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+
+2026-07-25 11:16:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka version: 3.6.1
+2026-07-25 11:16:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka commitId: 5e3c2b738d253ff5
+2026-07-25 11:16:59 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka startTimeMs: 1784958419226
+2026-07-25 11:17:00 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | App info kafka.admin.client for adminclient-1 unregistered
+2026-07-25 11:17:00 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Metrics scheduler closed
+2026-07-25 11:17:00 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Closing reporter org.apache.kafka.common.metrics.JmxReporter
+2026-07-25 11:17:00 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.common.metrics.Metrics | Metrics reporters closed
+2026-07-25 11:17:02 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.c.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8084"]
+2026-07-25 11:17:02 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat started on port 8084 (http) with context path ''
+2026-07-25 11:17:03 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.ConsumerConfig | ConsumerConfig values: 
+	allow.auto.create.topics = true
+	auto.commit.interval.ms = 5000
+	auto.include.jmx.reporter = true
+	auto.offset.reset = earliest
+	bootstrap.servers = [127.0.0.1:9092]
+	check.crcs = true
+	client.dns.lookup = use_all_dns_ips
+	client.id = consumer-inventory-service-group-1
+	client.rack = 
+	connections.max.idle.ms = 540000
+	default.api.timeout.ms = 60000
+	enable.auto.commit = false
+	exclude.internal.topics = true
+	fetch.max.bytes = 52428800
+	fetch.max.wait.ms = 500
+	fetch.min.bytes = 1
+	group.id = inventory-service-group
+	group.instance.id = null
+	heartbeat.interval.ms = 3000
+	interceptor.classes = []
+	internal.leave.group.on.close = true
+	internal.throw.on.fetch.stable.offset.unsupported = false
+	isolation.level = read_uncommitted
+	key.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+	max.partition.fetch.bytes = 1048576
+	max.poll.interval.ms = 300000
+	max.poll.records = 500
+	metadata.max.age.ms = 300000
+	metric.reporters = []
+	metrics.num.samples = 2
+	metrics.recording.level = INFO
+	metrics.sample.window.ms = 30000
+	partition.assignment.strategy = [class org.apache.kafka.clients.consumer.RangeAssignor, class org.apache.kafka.clients.consumer.CooperativeStickyAssignor]
+	receive.buffer.bytes = 65536
+	reconnect.backoff.max.ms = 10000
+	reconnect.backoff.ms = 5000
+	request.timeout.ms = 30000
+	retry.backoff.ms = 100
+	sasl.client.callback.handler.class = null
+	sasl.jaas.config = null
+	sasl.kerberos.kinit.cmd = /usr/bin/kinit
+	sasl.kerberos.min.time.before.relogin = 60000
+	sasl.kerberos.service.name = null
+	sasl.kerberos.ticket.renew.jitter = 0.05
+	sasl.kerberos.ticket.renew.window.factor = 0.8
+	sasl.login.callback.handler.class = null
+	sasl.login.class = null
+	sasl.login.connect.timeout.ms = null
+	sasl.login.read.timeout.ms = null
+	sasl.login.refresh.buffer.seconds = 300
+	sasl.login.refresh.min.period.seconds = 60
+	sasl.login.refresh.window.factor = 0.8
+	sasl.login.refresh.window.jitter = 0.05
+	sasl.login.retry.backoff.max.ms = 10000
+	sasl.login.retry.backoff.ms = 100
+	sasl.mechanism = GSSAPI
+	sasl.oauthbearer.clock.skew.seconds = 30
+	sasl.oauthbearer.expected.audience = null
+	sasl.oauthbearer.expected.issuer = null
+	sasl.oauthbearer.jwks.endpoint.refresh.ms = 3600000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.max.ms = 10000
+	sasl.oauthbearer.jwks.endpoint.retry.backoff.ms = 100
+	sasl.oauthbearer.jwks.endpoint.url = null
+	sasl.oauthbearer.scope.claim.name = scope
+	sasl.oauthbearer.sub.claim.name = sub
+	sasl.oauthbearer.token.endpoint.url = null
+	security.protocol = PLAINTEXT
+	security.providers = null
+	send.buffer.bytes = 131072
+	session.timeout.ms = 45000
+	socket.connection.setup.timeout.max.ms = 30000
+	socket.connection.setup.timeout.ms = 10000
+	ssl.cipher.suites = null
+	ssl.enabled.protocols = [TLSv1.2, TLSv1.3]
+	ssl.endpoint.identification.algorithm = https
+	ssl.engine.factory.class = null
+	ssl.key.password = null
+	ssl.keymanager.algorithm = SunX509
+	ssl.keystore.certificate.chain = null
+	ssl.keystore.key = null
+	ssl.keystore.location = null
+	ssl.keystore.password = null
+	ssl.keystore.type = JKS
+	ssl.protocol = TLSv1.3
+	ssl.provider = null
+	ssl.secure.random.implementation = null
+	ssl.trustmanager.algorithm = PKIX
+	ssl.truststore.certificates = null
+	ssl.truststore.location = null
+	ssl.truststore.password = null
+	ssl.truststore.type = JKS
+	value.deserializer = class org.apache.kafka.common.serialization.StringDeserializer
+
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka version: 3.6.1
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka commitId: 5e3c2b738d253ff5
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.utils.AppInfoParser | Kafka startTimeMs: 1784958424011
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.k.c.DefaultKafkaConsumerFactory$ExtendedKafkaConsumer | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Subscribed to topic(s): order.created
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.kafka.clients.Metadata | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Cluster ID: Qg9LW1qhTzKWn3mh-fucXw
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] (Re-)joining group
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | c.s.i.InventoryServiceApplication | Started InventoryServiceApplication in 60.352 seconds (process running for 64.231)
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Request joining group due to: need to re-join with the given member-id: consumer-inventory-service-group-1-dba2de12-dc74-4e63-a25b-6e33fc716ea1
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Request joining group due to: rebalance failed due to 'The group member needs to have a valid member id before actually entering a consumer group.' (MemberIdRequiredException)
+2026-07-25 11:17:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] (Re-)joining group
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Successfully joined group with generation Generation{generationId=25, memberId='consumer-inventory-service-group-1-dba2de12-dc74-4e63-a25b-6e33fc716ea1', protocol='range'}
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Finished assignment for group at generation 25: {consumer-inventory-service-group-1-dba2de12-dc74-4e63-a25b-6e33fc716ea1=Assignment(partitions=[order.created-0, order.created-1, order.created-2])}
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Successfully synced group in generation Generation{generationId=25, memberId='consumer-inventory-service-group-1-dba2de12-dc74-4e63-a25b-6e33fc716ea1', protocol='range'}
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Notifying assignor about the new Assignment(partitions=[order.created-0, order.created-1, order.created-2])
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Adding newly assigned partitions: order.created-0, order.created-1, order.created-2
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-1 to the committed offset FetchPosition{offset=4, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-0 to the committed offset FetchPosition{offset=4, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.c.c.i.ConsumerCoordinator | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Setting offset for partition order.created-2 to the committed offset FetchPosition{offset=6, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=0}}
+2026-07-25 11:17:07 | INFO  | [no-trace] | [anon] | [inventory-service] | o.s.k.l.KafkaMessageListenerContainer | inventory-service-group: partitions assigned: [order.created-0, order.created-1, order.created-2]
+2026-07-25 11:26:04 | INFO  | [no-trace] | [anon] | [inventory-service] | o.a.k.clients.NetworkClient | [Consumer clientId=consumer-inventory-service-group-1, groupId=inventory-service-group] Node -1 disconnected.

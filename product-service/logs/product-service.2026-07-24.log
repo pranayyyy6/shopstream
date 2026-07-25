@@ -1,0 +1,415 @@
+2026-07-24 13:36:42 | INFO  | [no-trace] | [anon] | [product-service] | c.s.p.ProductServiceApplication | Starting ProductServiceApplication using Java 21.0.11 with PID 2880 (D:\spring projects\shopstream\product-service\target\classes started by boddu in D:\spring projects\shopstream\product-service)
+2026-07-24 13:36:43 | DEBUG | [no-trace] | [anon] | [product-service] | c.s.p.ProductServiceApplication | Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-24 13:36:43 | INFO  | [no-trace] | [anon] | [product-service] | c.s.p.ProductServiceApplication | No active profile set, falling back to 1 default profile: "default"
+2026-07-24 13:37:00 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-24 13:37:00 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-24 13:37:02 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 1762 ms. Found 1 JPA repository interface.
+2026-07-24 13:37:03 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-24 13:37:03 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-07-24 13:37:03 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationExtensionSupport | Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.shopstream.product.repository.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-24 13:37:03 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 130 ms. Found 0 Redis repository interfaces.
+2026-07-24 13:37:12 | WARN  | [no-trace] | [anon] | [product-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-07-24 13:37:12 | WARN  | [no-trace] | [anon] | [product-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [product-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat initialized with port 8081 (http)
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8081"]
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.core.StandardService | Starting service [Tomcat]
+2026-07-24 13:37:22 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-24 13:37:24 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.c.C.[.[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-07-24 13:37:25 | INFO  | [no-trace] | [anon] | [product-service] | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 40737 ms
+2026-07-24 13:37:45 | INFO  | [no-trace] | [anon] | [product-service] | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-24 13:37:46 | ERROR | [no-trace] | [anon] | [product-service] | c.z.hikari.pool.HikariPool | HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:342)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:428)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:61)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:276)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:107)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:45)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:191)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:170)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1432)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1503)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.product.ProductServiceApplication.main(ProductServiceApplication.java:11)
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:690)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:98)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:132)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	... 50 common frames omitted
+2026-07-24 13:37:46 | WARN  | [no-trace] | [anon] | [product-service] | o.h.e.j.e.i.JdbcEnvironmentInitiator | HHH000342: Could not obtain connection to query metadata
+java.lang.NullPointerException: Cannot invoke "org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(java.sql.SQLException, String)" because the return value of "org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.sqlExceptionHelper()" is null
+	at org.hibernate.resource.transaction.backend.jdbc.internal.JdbcIsolationDelegate.delegateWork(JdbcIsolationDelegate.java:116)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:276)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:107)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:68)
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:130)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:263)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:238)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:215)
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:45)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:223)
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:191)
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:170)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1432)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1503)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.product.ProductServiceApplication.main(ProductServiceApplication.java:11)
+2026-07-24 13:37:47 | WARN  | [no-trace] | [anon] | [product-service] | org.hibernate.orm.deprecation | HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-24 13:37:53 | ERROR | [no-trace] | [anon] | [product-service] | c.z.hikari.pool.HikariPool | HikariPool-1 - Exception during pool initialization.
+org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:342)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:428)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:46)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:39)
+	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:63)
+	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:43)
+	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
+	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:98)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:286)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.product.ProductServiceApplication.main(ProductServiceApplication.java:11)
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:690)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:98)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:132)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	... 54 common frames omitted
+2026-07-24 13:37:53 | WARN  | [no-trace] | [anon] | [product-service] | o.h.e.j.spi.SqlExceptionHelper | SQL Error: 0, SQLState: 08001
+2026-07-24 13:37:54 | ERROR | [no-trace] | [anon] | [product-service] | o.h.e.j.spi.SqlExceptionHelper | Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+2026-07-24 13:37:54 | ERROR | [no-trace] | [anon] | [product-service] | o.s.o.j.LocalContainerEntityManagerFactoryBean | Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+2026-07-24 13:37:54 | WARN  | [no-trace] | [anon] | [product-service] | o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext | Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+2026-07-24 13:37:54 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.core.StandardService | Stopping service [Tomcat]
+2026-07-24 13:37:54 | INFO  | [no-trace] | [anon] | [product-service] | o.s.b.a.l.ConditionEvaluationReportLogger | 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-07-24 13:37:55 | ERROR | [no-trace] | [anon] | [product-service] | o.s.boot.SpringApplication | Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1786)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:326)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:324)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200)
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1234)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:952)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
+	at com.shopstream.product.ProductServiceApplication.main(ProductServiceApplication.java:11)
+Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:366)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1833)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1782)
+	... 16 common frames omitted
+Caused by: org.hibernate.exception.JDBCConnectionException: Unable to open JDBC Connection for DDL execution [Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.] [n/a]
+	at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:100)
+	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
+	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:74)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:39)
+	at org.hibernate.tool.schema.internal.exec.ImprovedExtractionContextImpl.getJdbcConnection(ImprovedExtractionContextImpl.java:63)
+	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:43)
+	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
+	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
+	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:98)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:286)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
+	at java.base/java.util.HashMap.forEach(HashMap.java:1429)
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
+	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
+	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:390)
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
+	... 20 common frames omitted
+Caused by: org.postgresql.util.PSQLException: Connection to localhost:5432 refused. Check that the hostname and port are correct and that the postmaster is accepting TCP/IP connections.
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:342)
+	at org.postgresql.core.ConnectionFactory.openConnection(ConnectionFactory.java:54)
+	at org.postgresql.jdbc.PgConnection.<init>(PgConnection.java:263)
+	at org.postgresql.Driver.makeConnection(Driver.java:443)
+	at org.postgresql.Driver.connect(Driver.java:297)
+	at com.zaxxer.hikari.util.DriverDataSource.getConnection(DriverDataSource.java:138)
+	at com.zaxxer.hikari.pool.PoolBase.newConnection(PoolBase.java:359)
+	at com.zaxxer.hikari.pool.PoolBase.newPoolEntry(PoolBase.java:201)
+	at com.zaxxer.hikari.pool.HikariPool.createPoolEntry(HikariPool.java:470)
+	at com.zaxxer.hikari.pool.HikariPool.checkFailFast(HikariPool.java:561)
+	at com.zaxxer.hikari.pool.HikariPool.<init>(HikariPool.java:100)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator$ConnectionProviderJdbcConnectionAccess.obtainConnection(JdbcEnvironmentInitiator.java:428)
+	at org.hibernate.resource.transaction.backend.jdbc.internal.DdlTransactionIsolatorNonJtaImpl.getIsolatedConnection(DdlTransactionIsolatorNonJtaImpl.java:46)
+	... 40 common frames omitted
+Caused by: java.net.ConnectException: Connection refused: getsockopt
+	at java.base/sun.nio.ch.Net.pollConnect(Native Method)
+	at java.base/sun.nio.ch.Net.pollConnectNow(Net.java:690)
+	at java.base/sun.nio.ch.NioSocketImpl.timedFinishConnect(NioSocketImpl.java:542)
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:592)
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+	at java.base/java.net.Socket.connect(Socket.java:751)
+	at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
+	at org.postgresql.core.PGStream.<init>(PGStream.java:98)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.tryConnect(ConnectionFactoryImpl.java:132)
+	at org.postgresql.core.v3.ConnectionFactoryImpl.openConnectionImpl(ConnectionFactoryImpl.java:258)
+	... 54 common frames omitted
+2026-07-24 13:44:21 | INFO  | [no-trace] | [anon] | [product-service] | c.s.p.ProductServiceApplication | Starting ProductServiceApplication using Java 21.0.11 with PID 23228 (D:\spring projects\shopstream\product-service\target\classes started by boddu in D:\spring projects\shopstream\product-service)
+2026-07-24 13:44:21 | DEBUG | [no-trace] | [anon] | [product-service] | c.s.p.ProductServiceApplication | Running with Spring Boot v3.2.4, Spring v6.1.5
+2026-07-24 13:44:21 | INFO  | [no-trace] | [anon] | [product-service] | c.s.p.ProductServiceApplication | No active profile set, falling back to 1 default profile: "default"
+2026-07-24 13:44:27 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-24 13:44:27 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-07-24 13:44:28 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 776 ms. Found 1 JPA repository interface.
+2026-07-24 13:44:28 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Multiple Spring Data modules found, entering strict repository configuration mode
+2026-07-24 13:44:28 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-07-24 13:44:28 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationExtensionSupport | Spring Data Redis - Could not safely identify store assignment for repository candidate interface com.shopstream.product.repository.ProductRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-07-24 13:44:28 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.r.c.RepositoryConfigurationDelegate | Finished Spring Data repository scanning in 27 ms. Found 0 Redis repository interfaces.
+2026-07-24 13:44:31 | WARN  | [no-trace] | [anon] | [product-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig' of type [org.springframework.cloud.client.loadbalancer.LoadBalancerAutoConfiguration$DeferringLoadBalancerInterceptorConfig] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). The currently created BeanPostProcessor [lbRestClientPostProcessor] is declared through a non-static factory method on that class; consider declaring it as static instead.
+2026-07-24 13:44:31 | WARN  | [no-trace] | [anon] | [product-service] | o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker | Bean 'deferringLoadBalancerInterceptor' of type [org.springframework.cloud.client.loadbalancer.DeferringLoadBalancerInterceptor] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying). Is this bean getting eagerly injected into a currently created BeanPostProcessor [lbRestClientPostProcessor]? Check the corresponding BeanPostProcessor declaration and its dependencies.
+2026-07-24 13:44:33 | INFO  | [no-trace] | [anon] | [product-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat initialized with port 8081 (http)
+2026-07-24 13:44:33 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.http11.Http11NioProtocol | Initializing ProtocolHandler ["http-nio-8081"]
+2026-07-24 13:44:33 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.core.StandardService | Starting service [Tomcat]
+2026-07-24 13:44:33 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.core.StandardEngine | Starting Servlet engine: [Apache Tomcat/10.1.19]
+2026-07-24 13:44:33 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.c.C.[.[localhost].[/] | Initializing Spring embedded WebApplicationContext
+2026-07-24 13:44:33 | INFO  | [no-trace] | [anon] | [product-service] | o.s.b.w.s.c.ServletWebServerApplicationContext | Root WebApplicationContext: initialization completed in 11922 ms
+2026-07-24 13:44:36 | INFO  | [no-trace] | [anon] | [product-service] | o.s.o.j.p.SpringPersistenceUnitInfo | No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-07-24 13:44:37 | WARN  | [no-trace] | [anon] | [product-service] | org.hibernate.orm.deprecation | HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-07-24 13:44:42 | INFO  | [no-trace] | [anon] | [product-service] | o.s.o.j.LocalContainerEntityManagerFactoryBean | Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-07-24 13:44:44 | INFO  | [no-trace] | [anon] | [product-service] | o.s.d.j.r.q.QueryEnhancerFactory | Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-07-24 13:44:48 | WARN  | [no-trace] | [anon] | [product-service] | o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration | spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-07-24 13:44:56 | WARN  | [no-trace] | [anon] | [product-service] | o.s.c.l.c.LoadBalancerCacheAutoConfiguration$LoadBalancerCaffeineWarnLogger | Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+2026-07-24 13:44:56 | INFO  | [no-trace] | [anon] | [product-service] | o.s.b.a.e.w.EndpointLinksResolver | Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-07-24 13:44:59 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.http11.Http11NioProtocol | Starting ProtocolHandler ["http-nio-8081"]
+2026-07-24 13:44:59 | INFO  | [no-trace] | [anon] | [product-service] | o.s.b.w.e.t.TomcatWebServer | Tomcat started on port 8081 (http) with context path ''
+2026-07-24 13:45:00 | INFO  | [no-trace] | [anon] | [product-service] | c.s.p.ProductServiceApplication | Started ProductServiceApplication in 43.885 seconds (process running for 48.422)
+2026-07-24 13:47:49 | INFO  | [no-trace] | [anon] | [product-service] | o.a.c.c.C.[.[localhost].[/] | Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-07-24 13:47:49 | INFO  | [no-trace] | [anon] | [product-service] | o.s.w.s.DispatcherServlet | Initializing Servlet 'dispatcherServlet'
+2026-07-24 13:47:49 | INFO  | [no-trace] | [anon] | [product-service] | o.s.w.s.DispatcherServlet | Completed initialization in 18 ms
+2026-07-24 13:47:49 | INFO  | [5fd6f72608494d4a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:47:51 | INFO  | [5fd6f72608494d4a] | [anonymous] | [product-service] | c.s.p.service.ProductService | CACHE MISS — fetching all products from DB
+2026-07-24 13:47:52 | INFO  | [5fd6f72608494d4a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 2803ms
+2026-07-24 13:47:52 | INFO  | [46269ffad87e49db] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:47:52 | INFO  | [46269ffad87e49db] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 358ms
+2026-07-24 13:48:03 | INFO  | [766187be787345be] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Clothing
+2026-07-24 13:48:03 | INFO  | [766187be787345be] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Clothing → 200 in 228ms
+2026-07-24 13:48:03 | INFO  | [ca339e23043f4e9d] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Clothing
+2026-07-24 13:48:04 | INFO  | [ca339e23043f4e9d] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Clothing → 200 in 46ms
+2026-07-24 13:48:06 | INFO  | [dd2a94df4bcf4fc8] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/e6e9ede6-fd3f-4b6c-8617-2b4e90f12224
+2026-07-24 13:48:06 | INFO  | [dd2a94df4bcf4fc8] | [anonymous] | [product-service] | c.s.p.service.ProductService | CACHE MISS — fetching product e6e9ede6-fd3f-4b6c-8617-2b4e90f12224 from DB
+2026-07-24 13:48:06 | INFO  | [dd2a94df4bcf4fc8] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/e6e9ede6-fd3f-4b6c-8617-2b4e90f12224 → 200 in 68ms
+2026-07-24 13:48:06 | INFO  | [7f2609078b02419a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/e6e9ede6-fd3f-4b6c-8617-2b4e90f12224
+2026-07-24 13:48:06 | INFO  | [7f2609078b02419a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/e6e9ede6-fd3f-4b6c-8617-2b4e90f12224 → 200 in 23ms
+2026-07-24 13:48:54 | INFO  | [e9061b9710bb4570] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:48:54 | INFO  | [e9061b9710bb4570] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 349ms
+2026-07-24 13:49:08 | INFO  | [b7afbc910fe44a40] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:49:09 | INFO  | [3686dd789f064949] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:49:09 | INFO  | [b7afbc910fe44a40] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 230ms
+2026-07-24 13:49:09 | INFO  | [3686dd789f064949] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 176ms
+2026-07-24 13:49:22 | INFO  | [2d00985e5d584ce9] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:49:23 | INFO  | [2d00985e5d584ce9] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 187ms
+2026-07-24 13:49:23 | INFO  | [8f9cc44e9ee94523] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:49:23 | INFO  | [8f9cc44e9ee94523] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 174ms
+2026-07-24 13:49:26 | INFO  | [f35774deff8145b5] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc
+2026-07-24 13:49:26 | INFO  | [f35774deff8145b5] | [anonymous] | [product-service] | c.s.p.service.ProductService | CACHE MISS — fetching product b4683d9b-8a5d-4d63-8996-f6dbd59888cc from DB
+2026-07-24 13:49:26 | INFO  | [f35774deff8145b5] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc → 200 in 73ms
+2026-07-24 13:49:26 | INFO  | [d60e5425ac994d51] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc
+2026-07-24 13:49:26 | INFO  | [d60e5425ac994d51] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc → 200 in 9ms
+2026-07-24 13:57:35 | INFO  | [ed6097d0724149ad] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:57:35 | INFO  | [ed6097d0724149ad] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 640ms
+2026-07-24 13:57:35 | INFO  | [329977dbb86c4fe2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 13:57:36 | INFO  | [329977dbb86c4fe2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 317ms
+2026-07-24 13:57:41 | INFO  | [b9fbefffc6f9497e] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc
+2026-07-24 13:57:41 | INFO  | [b9fbefffc6f9497e] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc → 200 in 49ms
+2026-07-24 13:57:41 | INFO  | [679127f1cf46408e] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc
+2026-07-24 13:57:41 | INFO  | [679127f1cf46408e] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/b4683d9b-8a5d-4d63-8996-f6dbd59888cc → 200 in 16ms
+2026-07-24 14:07:13 | INFO  | [ac9d23bf55504cf8] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 14:07:14 | INFO  | [ac9d23bf55504cf8] | [anonymous] | [product-service] | c.s.p.service.ProductService | CACHE MISS — fetching all products from DB
+2026-07-24 14:07:14 | INFO  | [ac9d23bf55504cf8] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 877ms
+2026-07-24 14:07:14 | INFO  | [74db9c27aa634b34] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 14:07:15 | INFO  | [74db9c27aa634b34] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 611ms
+2026-07-24 14:07:22 | INFO  | [6a2b090d7e9d40ae] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/f34a39c2-8043-4d36-ba52-3b6fff6a518e
+2026-07-24 14:07:22 | INFO  | [6a2b090d7e9d40ae] | [anonymous] | [product-service] | c.s.p.service.ProductService | CACHE MISS — fetching product f34a39c2-8043-4d36-ba52-3b6fff6a518e from DB
+2026-07-24 14:07:22 | INFO  | [6a2b090d7e9d40ae] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/f34a39c2-8043-4d36-ba52-3b6fff6a518e → 200 in 93ms
+2026-07-24 14:07:22 | INFO  | [73e3b434e2ff420d] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/f34a39c2-8043-4d36-ba52-3b6fff6a518e
+2026-07-24 14:07:22 | INFO  | [73e3b434e2ff420d] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/f34a39c2-8043-4d36-ba52-3b6fff6a518e → 200 in 27ms
+2026-07-24 14:10:17 | INFO  | [65b322d2b50f43f1] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Clothing
+2026-07-24 14:10:18 | INFO  | [65b322d2b50f43f1] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Clothing → 200 in 171ms
+2026-07-24 14:10:18 | INFO  | [c7b48786c26d4146] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Clothing
+2026-07-24 14:10:18 | INFO  | [c7b48786c26d4146] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Clothing → 200 in 68ms
+2026-07-24 14:10:22 | INFO  | [992174638b0f4980] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:10:22 | INFO  | [992174638b0f4980] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 81ms
+2026-07-24 14:10:22 | INFO  | [4b162a5f1e614b13] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:10:22 | INFO  | [4b162a5f1e614b13] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 50ms
+2026-07-24 14:14:00 | INFO  | [ff02e50738ee48a2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:14:00 | INFO  | [ff02e50738ee48a2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 231ms
+2026-07-24 14:14:00 | INFO  | [6a8f87949a524ca4] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:14:00 | INFO  | [6a8f87949a524ca4] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 46ms
+2026-07-24 14:14:03 | INFO  | [3a11000e550d4bac] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:14:03 | INFO  | [3a11000e550d4bac] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 76ms
+2026-07-24 14:14:03 | INFO  | [e7a957a3276a4705] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:14:03 | INFO  | [e7a957a3276a4705] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 51ms
+2026-07-24 14:16:14 | INFO  | [a2139c67cc144ea0] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 14:16:15 | INFO  | [a2139c67cc144ea0] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 723ms
+2026-07-24 14:16:15 | INFO  | [233a6a8906284a6a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 14:16:16 | INFO  | [233a6a8906284a6a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 1360ms
+2026-07-24 14:16:23 | INFO  | [34deda9fc1a64ecf] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Clothing
+2026-07-24 14:16:23 | INFO  | [34deda9fc1a64ecf] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Clothing → 200 in 57ms
+2026-07-24 14:16:23 | INFO  | [bd88be00cb10482a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Clothing
+2026-07-24 14:16:23 | INFO  | [bd88be00cb10482a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Clothing → 200 in 64ms
+2026-07-24 14:16:25 | INFO  | [76ce22a7ddf54ce2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:16:25 | INFO  | [76ce22a7ddf54ce2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 63ms
+2026-07-24 14:16:25 | INFO  | [298a61ba76654bb2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:16:25 | INFO  | [298a61ba76654bb2] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 61ms
+2026-07-24 14:16:28 | INFO  | [c352a3559afe421c] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 14:16:28 | INFO  | [3ed97cb0dfda4286] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products
+2026-07-24 14:16:28 | INFO  | [c352a3559afe421c] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 301ms
+2026-07-24 14:16:28 | INFO  | [3ed97cb0dfda4286] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products → 200 in 292ms
+2026-07-24 14:18:24 | INFO  | [4a960ba7284640f7] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/5fefd182-259e-45e9-984b-bcb9b2a24e76
+2026-07-24 14:18:24 | INFO  | [4a960ba7284640f7] | [anonymous] | [product-service] | c.s.p.service.ProductService | CACHE MISS — fetching product 5fefd182-259e-45e9-984b-bcb9b2a24e76 from DB
+2026-07-24 14:18:24 | INFO  | [4a960ba7284640f7] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/5fefd182-259e-45e9-984b-bcb9b2a24e76 → 200 in 303ms
+2026-07-24 14:18:25 | INFO  | [3e5ebe26232a46ca] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/5fefd182-259e-45e9-984b-bcb9b2a24e76
+2026-07-24 14:18:25 | INFO  | [3e5ebe26232a46ca] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/5fefd182-259e-45e9-984b-bcb9b2a24e76 → 200 in 19ms
+2026-07-24 14:20:02 | INFO  | [af7c892f57fa4187] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:20:02 | INFO  | [af7c892f57fa4187] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 129ms
+2026-07-24 14:20:02 | INFO  | [e67838cf88ff4d21] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:20:02 | INFO  | [e67838cf88ff4d21] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 66ms
+2026-07-24 14:20:04 | INFO  | [33c94bf731594eba] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:20:04 | INFO  | [33c94bf731594eba] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 54ms
+2026-07-24 14:20:04 | INFO  | [3b897c545e18430a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:20:04 | INFO  | [3b897c545e18430a] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 47ms
+2026-07-24 14:20:07 | INFO  | [b0f7f108c9194268] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:20:08 | INFO  | [b0f7f108c9194268] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 57ms
+2026-07-24 14:20:08 | INFO  | [2ac8e3355fc543dc] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/category/Beauty
+2026-07-24 14:20:08 | INFO  | [2ac8e3355fc543dc] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/category/Beauty → 200 in 39ms
+2026-07-24 14:20:41 | INFO  | [5df0eca6fafe44a1] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/163ba2c6-a747-4cae-8638-a4c15e99ad93
+2026-07-24 14:20:41 | INFO  | [5df0eca6fafe44a1] | [anonymous] | [product-service] | c.s.p.service.ProductService | CACHE MISS — fetching product 163ba2c6-a747-4cae-8638-a4c15e99ad93 from DB
+2026-07-24 14:20:41 | INFO  | [5df0eca6fafe44a1] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/163ba2c6-a747-4cae-8638-a4c15e99ad93 → 200 in 151ms
+2026-07-24 14:20:41 | INFO  | [9c1cb7ebc01f4585] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | → IN  GET /api/products/163ba2c6-a747-4cae-8638-a4c15e99ad93
+2026-07-24 14:20:41 | INFO  | [9c1cb7ebc01f4585] | [anonymous] | [product-service] | c.s.p.c.RequestLoggingFilter | ← OUT GET /api/products/163ba2c6-a747-4cae-8638-a4c15e99ad93 → 200 in 16ms

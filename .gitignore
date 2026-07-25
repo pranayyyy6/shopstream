@@ -1,0 +1,15 @@
+# Maven
+target/
+*.class
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Secrets — NEVER commit these
+**/application-local.yml
+**/.env
+
+# IDE
+.idea/
+*.iml
