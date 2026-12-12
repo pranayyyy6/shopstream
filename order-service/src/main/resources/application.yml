@@ -1,6 +1,9 @@
 server:
   port: 8082
 
+jwt:
+  secret: ${JWT_SECRET}
+
 spring:
   application:
     name: order-service
@@ -8,7 +11,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/orderdb
     username: shopstream
-    password: shopstream123
+    password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -47,4 +50,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: health,info

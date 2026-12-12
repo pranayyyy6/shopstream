@@ -7,7 +7,7 @@ services:
     container_name: shopstream-postgres
     environment:
       POSTGRES_USER: shopstream
-      POSTGRES_PASSWORD: shopstream123
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env or the environment}
     ports:
       - "5432:5432"
     volumes:

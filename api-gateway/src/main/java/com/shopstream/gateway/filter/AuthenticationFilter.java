@@ -14,7 +14,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
-import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -23,14 +22,6 @@ public class AuthenticationFilter
         extends AbstractGatewayFilterFactory<AuthenticationFilter.Config> {
 
     private final JwtUtil jwtUtil;
-
-    private static final List<String> PUBLIC_PATHS = List.of(
-            "/api/auth/login",
-            "/api/auth/register",
-            "/api/auth/validate",
-            "/api/products",
-            "/actuator"
-    );
 
     public AuthenticationFilter(JwtUtil jwtUtil) {
         super(Config.class);
@@ -64,15 +55,20 @@ public class AuthenticationFilter
                         .build());
             }
 
-            boolean isPublic = PUBLIC_PATHS.stream()
-                    .anyMatch(path::startsWith);
+            boolean isPublicProductRead = request.getMethod() == HttpMethod.GET
+                    && (path.equals("/api/products")
+                    || path.startsWith("/api/products/"));
 
-            if (isPublic) {
+            if (isPublicProductRead) {
                 log.info("[{}] PUBLIC {} {} → forwarding",
                         finalTraceId, method, path);
 
                 ServerHttpRequest mutated = request.mutate()
-                        .header("X-Trace-Id", finalTraceId)
+                        .headers(headers -> {
+                            headers.remove("X-User-Email");
+                            headers.remove("X-User-Role");
+                            headers.set("X-Trace-Id", finalTraceId);
+                        })
                         .build();
                 return chain.filter(exchange.mutate()
                         .request(mutated).build());
@@ -107,13 +103,25 @@ public class AuthenticationFilter
             String email = jwtUtil.extractEmail(token);
             String role  = jwtUtil.extractRole(token);
 
+            if (requiresAdmin(path, request.getMethod())
+                    && !"ADMIN".equals(role)) {
+                log.warn("[{}] REJECTED {} {} → admin role required",
+                        finalTraceId, method, path);
+                return onError(exchange, HttpStatus.FORBIDDEN,
+                        "Administrator role required");
+            }
+
             log.info("[{}] AUTHENTICATED {} {} → user={} role={}",
                     finalTraceId, method, path, email, role);
 
             ServerHttpRequest mutatedRequest = request.mutate()
-                    .header("X-User-Email", email)
-                    .header("X-User-Role",  role)
-                    .header("X-Trace-Id",   finalTraceId)
+                    .headers(headers -> {
+                        headers.remove("X-User-Email");
+                        headers.remove("X-User-Role");
+                        headers.set("X-User-Email", email);
+                        headers.set("X-User-Role", role);
+                        headers.set("X-Trace-Id", finalTraceId);
+                    })
                     .build();
 
             return chain.filter(exchange.mutate()
@@ -125,6 +133,15 @@ public class AuthenticationFilter
                             "[{}] FAILED {} {} → {}",
                             finalTraceId, method, path, e.getMessage()));
         };
+    }
+
+    private boolean requiresAdmin(String path, HttpMethod method) {
+        boolean productWrite = (path.equals("/api/products")
+                || path.startsWith("/api/products/"))
+                && method != HttpMethod.GET;
+        boolean orderStatusChange = path.matches(
+                "^/api/orders/[^/]+/status$") && method == HttpMethod.PATCH;
+        return productWrite || orderStatusChange;
     }
 
     private Mono<Void> onError(ServerWebExchange exchange,

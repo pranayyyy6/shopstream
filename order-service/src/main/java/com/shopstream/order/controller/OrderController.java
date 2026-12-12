@@ -22,21 +22,33 @@ public class OrderController {
 
     @PostMapping
     public ResponseEntity<OrderResponse> createOrder(
-            @Valid @RequestBody OrderRequest request) {
+            @Valid @RequestBody OrderRequest request,
+            @RequestHeader("X-User-Email") String userEmail) {
+        request.setCustomerEmail(userEmail);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(orderService.createOrder(request));
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<OrderResponse> getOrder(@PathVariable UUID id) {
-        return ResponseEntity.ok(orderService.getOrderById(id));
+    public ResponseEntity<OrderResponse> getOrder(
+            @PathVariable UUID id,
+            @RequestHeader("X-User-Email") String userEmail) {
+        OrderResponse order = orderService.getOrderById(id);
+        if (!order.getCustomerEmail().equalsIgnoreCase(userEmail)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        return ResponseEntity.ok(order);
     }
 
     @GetMapping("/customer/{email}")
     public ResponseEntity<List<OrderResponse>> getByCustomer(
-            @PathVariable String email) {
-        return ResponseEntity.ok(orderService.getOrdersByCustomer(email));
+            @PathVariable String email,
+            @RequestHeader("X-User-Email") String userEmail) {
+        if (!email.equalsIgnoreCase(userEmail)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        return ResponseEntity.ok(orderService.getOrdersByCustomer(userEmail));
     }
 
     @PatchMapping("/{id}/status")

@@ -20,7 +20,7 @@ jobs:
         image: postgres:16-alpine
         env:
           POSTGRES_USER: shopstream
-          POSTGRES_PASSWORD: shopstream123
+          POSTGRES_PASSWORD: shopstream-ci-only
           POSTGRES_DB: productdb
         ports:
           - 5432:5432
@@ -61,9 +61,10 @@ jobs:
       - name: Run tests
         run: mvn test
         env:
+          JWT_SECRET: test-only-shopstream-signing-key-do-not-deploy
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/productdb
           SPRING_DATASOURCE_USERNAME: shopstream
-          SPRING_DATASOURCE_PASSWORD: shopstream123
+          SPRING_DATASOURCE_PASSWORD: shopstream-ci-only
           SPRING_REDIS_HOST: localhost
           SPRING_REDIS_PORT: 6379
 

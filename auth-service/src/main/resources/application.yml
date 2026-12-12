@@ -1,3 +1,10 @@
+server:
+  port: 8083
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION_MS:86400000}
+
 spring:
   security:
     oauth2:
@@ -8,3 +15,9 @@ spring:
             client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
             scope: email, profile
             redirect-uri: "http://localhost:8083/login/oauth2/code/google"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

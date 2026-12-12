@@ -7,6 +7,9 @@ server:
     accept-count: 200
     connection-timeout: 20000
 
+jwt:
+  secret: ${JWT_SECRET}
+
 spring:
   application:
     name: product-service
@@ -14,7 +17,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/productdb
     username: shopstream
-    password: shopstream123
+    password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -57,4 +60,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: health,info
