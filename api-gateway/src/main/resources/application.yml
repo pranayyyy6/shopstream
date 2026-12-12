@@ -105,7 +105,7 @@ resilience4j:
         timeoutDuration: 10s
 
 jwt:
-  secret: shopstream-super-secret-jwt-key-2024-make-it-long-enough
+  secret: ${JWT_SECRET}
 
 eureka:
   client:
@@ -118,4 +118,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: health,info

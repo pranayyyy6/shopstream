@@ -9,6 +9,10 @@ frontend/dist/
 # Secrets — NEVER commit these
 **/application-local.yml
 **/.env
+**/logs/
+*.log
+hs_err_pid*.log
+startup-log.txt
 
 # IDE
 .idea/

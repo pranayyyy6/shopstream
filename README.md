@@ -72,7 +72,7 @@ Spring Boot 3, and distributed systems patterns.
 ## Key Features
 
 - **Event-driven architecture** — services communicate via Kafka, zero tight coupling
-- **JWT security** — validated at gateway level, services receive user context as headers
+- **JWT security** — validated at the gateway and each backend service; identity headers are derived from verified claims
 - **Redis caching** — product catalog cached with TTL, 75% DB load reduction
 - **Database per service** — complete data isolation between services
 - **Soft deletes** — audit trail preserved, referential integrity maintained
@@ -81,6 +81,16 @@ Spring Boot 3, and distributed systems patterns.
 ## Running Locally
 
 ```bash
+# Create and edit a local environment file; it is git-ignored.
+cp .env.example .env
+
+# Required by auth-service, api-gateway, and the protected backend services.
+# Reuse the same value in every service process; do not use a production secret here.
+# Set JWT_SECRET and POSTGRES_PASSWORD in .env, then load them for Spring services.
+set -a
+. ./.env
+set +a
+
 # Start infrastructure
 docker-compose up -d
 
@@ -93,6 +103,10 @@ cd order-service    && mvn spring-boot:run
 cd auth-service     && mvn spring-boot:run
 ```
 
+The gateway and backend services validate JWTs independently. Keep backend ports
+private in deployed environments, and configure the same `JWT_SECRET` for every
+service that issues or validates tokens.
+
 ## API Endpoints
 
 ### Auth
@@ -101,7 +115,7 @@ cd auth-service     && mvn spring-boot:run
 | POST | `/api/auth/register` | Create a new user account |
 | POST | `/api/auth/login` | Authenticate user and generate JWT token |
 
-### Products (requires JWT Authentication)
+### Products (public reads; ADMIN token required for writes)
 
 | Method | Endpoint | Description |
 |---|---|---|
